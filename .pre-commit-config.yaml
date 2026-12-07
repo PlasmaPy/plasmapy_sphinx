@@ -24,12 +24,12 @@ repos:
   - id: check-yaml
 
 - repo: https://github.com/python-jsonschema/check-jsonschema
-  rev: 0.37.4
+  rev: 0.40.0
   hooks:
   - id: check-github-workflows
 
 - repo: https://github.com/sirosen/texthooks
-  rev: 0.7.1
+  rev: 1.0.0
   hooks:
   - id: fix-smartquotes
   - id: fix-spaces
@@ -58,7 +58,7 @@ repos:
   - id: text-unicode-replacement-char
 
 - repo: https://github.com/codespell-project/codespell
-  rev: v2.4.2
+  rev: v2.4.3
   hooks:
   - id: codespell
     name: codespell (add false positives to pyproject.toml)
@@ -67,14 +67,14 @@ repos:
     - tomli
 
 - repo: https://github.com/astral-sh/ruff-pre-commit
-  rev: v0.15.20
+  rev: v0.17.6
   hooks:
   - id: ruff
     name: ruff (see https://docs.astral.sh/ruff/rules)
     args: [--fix]
 
 - repo: https://github.com/asottile/blacken-docs
-  rev: 1.20.0
+  rev: 1.21.0
   hooks:
   - id: blacken-docs
     name: autoformat code blocks in docs
