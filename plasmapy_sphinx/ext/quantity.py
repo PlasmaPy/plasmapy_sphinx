@@ -36,18 +36,14 @@ configuration value in your ``conf.py`` file.
 
 """
 
-from __future__ import annotations
-
 import re
 
 import astropy.units as u
 
 from sphinx.application import Sphinx
 
-# Before Python 3.12, Annotated can have the __module__ of the annotated class,
-# so Sphinx may display it as astropy.units.quantity.Annotated.
 _ANNOTATED_QUANTITY = re.compile(
-    r"~?(?:typing\.|astropy\.units\.quantity\.)?Annotated\["
+    r"~?(?:typing\.)?Annotated\["
     r"~?(?:astropy\.units\.(?:quantity\.)?)?Quantity, "
     r"Unit\((?:\"([^\"]*)\"|dimensionless)\)\]"
 )

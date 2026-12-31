@@ -60,9 +60,6 @@ def simplify(signature, return_annotation=None):
         'Annotated[Quantity, Unit("{unit}")]',
         '~typing.Annotated[~astropy.units.quantity.Quantity, Unit("{unit}")]',
         'typing.Annotated[astropy.units.Quantity, Unit("{unit}")]',
-        # Sphinx may use this module for Annotated before Python 3.12
-        "~astropy.units.quantity.Annotated"
-        '[~astropy.units.quantity.Quantity, Unit("{unit}")]',
     ],
 )
 @pytest.mark.parametrize(
