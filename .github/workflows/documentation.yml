@@ -53,18 +53,6 @@ jobs:
         include:
         - python: '3.13'
           os: ubuntu-latest
-          sphinx: sphinx<7.2
-
-        - python: '3.13'
-          os: ubuntu-latest
-          sphinx: sphinx<7.4
-
-        - python: '3.13'
-          os: ubuntu-latest
-          sphinx: sphinx<8.2
-
-        - python: '3.13'
-          os: ubuntu-latest
           sphinx: sphinx<9.0
 
     steps:

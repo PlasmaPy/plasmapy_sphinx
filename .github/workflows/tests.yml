@@ -22,7 +22,7 @@ jobs:
       matrix:
         include:
         - python: '3.13'
-          sphinx: sphinx==7.4.*
+          sphinx: sphinx==8.2.*
         - python: '3.14'
           sphinx: sphinx
 
