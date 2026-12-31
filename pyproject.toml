@@ -1,6 +1,6 @@
 [build-system]
 requires = [  # ought to mirror 'requirements/build.txt'
-    "setuptools >= 61",
+    "setuptools >= 66.1",
     "setuptools_scm",
     "wheel >= 0.29.0",
 ]
@@ -97,6 +97,8 @@ plasmapy_sphinx = [
     "theme/static/css/*.css",
     "theme/static/templates/automodsumm/*.rst",
 ]
+
+[tool.setuptools_scm]  # enables versioning from git tags, even when empty
 
 [tool.isort]
 line_length = 88
