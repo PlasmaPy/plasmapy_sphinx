@@ -1,6 +1,6 @@
 .. _plasmapy-install:
 
-.. |minpython| replace:: 3.8
+.. |minpython| replace:: 3.13
 
 .. _git: https://git-scm.com/
 .. |git| replace:: git_
@@ -48,16 +48,16 @@ Linux, open a terminal and run:
    python -m pip install plasmapy
 
 On some systems, it might be necessary to specify the |Python| version
-number by using ``python3``, ``python3.8``, ``python3.9``,
-``python3.10``, or ``python3.11`` instead of ``python``.
+number by using ``python3``, ``python3.13``, or ``python3.14`` instead
+of ``python``.
 
 To install PlasmaPy on Windows, run:
 
 .. code-block:: bash
 
-   py -3.11 -m pip install plasmapy
+   py -3.13 -m pip install plasmapy
 
-The version of |Python| may be changed from ``3.11`` to another supported
+The version of |Python| may be changed from ``3.13`` to another supported
 Python |minpython|\ + release that has been installed on your computer.
 
 For more detailed information, please refer to this tutorial on
