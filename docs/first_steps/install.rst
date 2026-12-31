@@ -55,7 +55,7 @@ To install PlasmaPy on Windows, run:
 
 .. code-block:: bash
 
-   py -3.13 -m pip install plasmapy
+   py -3.13 -m pip install plasmapy_sphinx
 
 The version of |Python| may be changed from ``3.13`` to another supported
 Python |minpython|\ + release that has been installed on your computer.
