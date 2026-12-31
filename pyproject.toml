@@ -14,7 +14,7 @@ maintainers = [
 ]
 description = "Sphinx extensions for the PlasmaPy Project"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = ">=3.13"
 dynamic = ["version"]
 license = {file = "LICENSE.md"}
 keywords = ["plasmapy", "sphinx", "documentation"]
@@ -24,16 +24,11 @@ classifiers = [
     "License :: OSI Approved :: BSD License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
 ]
 dependencies = [  # ought to mirror 'requirements/install.txt'
   "docutils",
-  "importlib_metadata; python_version < '3.8'",
   "jinja2 != 3.1",
   "packaging",
   "sphinx >= 4.4",
@@ -137,8 +132,7 @@ skip = "*.png,*cache*,*egg*,.git,.hypothesis,.idea,.tox,_build,*charged_particle
 ignore-words-list = ["aci,", "afe,", "ba,", "circularly,", "ded,", "dne,", "ect,", "explin,", "fo,", "fof,", "hist,", "hve,", "gud,", "nd,", "noo,", "nwo,", "ot,", "recuse,", "ro,", "te,", "ue,", "ue,", "windo"]
 
 [tool.ruff]
-# Minimum allowed target-version is Python 3.7
-target-version = "py37"
+target-version = "py313"
 output-format="grouped"
 show-fixes = true
 
