@@ -3,9 +3,9 @@
 # ought to mirror [project.dependencies] in pyproject.toml
 #
 -r build.txt
-docutils
-jinja2 != 3.1
-packaging
-sphinx >= 4.4
-sphinx-gallery
-sphinx_rtd_theme >= 1.0.0
+docutils>=0.21.2
+jinja2>3.1
+packaging>=24.2
+sphinx>=8.2
+sphinx-gallery>=0.19
+sphinx-rtd-theme>=3

@@ -3,17 +3,17 @@
 # ought to mirror [project.optional-dependencies.docs] in pyproject.toml
 #
 -r install.txt
-astropy
-numpydoc
-packaging
-pillow
-plasmapy > 8.0
-pygments >= 2.11.0
-sphinx-changelog
-sphinx-copybutton
-sphinx-hoverxref >= 1.1.1
-sphinx-issues >= 3.0.1
-sphinx-notfound-page >= 0.8
-sphinx-reredirects
-sphinxcontrib-bibtex
-towncrier >= 19.2.0
+astropy>=7
+numpydoc>=1.8
+packaging>=24.2
+pillow>=11.1
+plasmapy>=2024.10
+pygments>=2.19
+sphinx-changelog>=1.6
+sphinx-copybutton>=0.5.2
+sphinx-hoverxref>=1.4
+sphinx-issues>=5
+sphinx-notfound-page>=1.1
+sphinx-reredirects>=0.1.5
+sphinxcontrib-bibtex>=2.6
+towncrier>=24.8
