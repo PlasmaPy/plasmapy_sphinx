@@ -5,4 +5,3 @@
 #
 setuptools >= 77.0.3
 setuptools_scm
-wheel >= 0.29.0

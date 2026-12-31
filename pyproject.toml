@@ -2,7 +2,6 @@
 requires = [  # ought to mirror 'requirements/build.txt'
     "setuptools >= 77.0.3",
     "setuptools_scm",
-    "wheel >= 0.29.0",
 ]
 build-backend = "setuptools.build_meta"
 
