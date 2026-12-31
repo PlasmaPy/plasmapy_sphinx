@@ -9,11 +9,12 @@ contains custom documentation functionality used to document
 Installation
 ------------
 
-This package is currently not released in any form and can only be obtained by
-installing `plasmapy` directly from its
-`GitHub repository <https://github.com/plasmapy/plasmapy>`_.  We do plan to breakout
-`plasmapy_sphinx` into its own repository and release it to https://pypi.org at
-a future date.
+This package can be installed from `PyPI <https://pypi.org/project/plasmapy-sphinx>`__
+with ``pip``.
+
+.. code-block:: bash
+
+    pip install plasmapy_sphinx
 
 Setup
 -----
