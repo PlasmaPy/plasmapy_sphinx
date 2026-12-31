@@ -79,8 +79,7 @@ docs = [  # ought to mirror 'requirements/docs.txt'
 plasmapy_theme = "plasmapy_sphinx.theme"
 
 [project.urls]
-Chat = "https://www.plasmapy.org/chat"
-Documentation = "https://docs.plasmapy_sphinx.plasmapy.org"
+Documentation = "https://plasmapy-sphinx.readthedocs.io"
 Issues = "https://github.com/plasmapy/plasmapy_sphinx/issues"
 Source = "https://github.com/plasmapy/plasmapy_sphinx"
 website = "https://www.plasmapy.org"
