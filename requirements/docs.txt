@@ -3,6 +3,7 @@
 # ought to mirror [project.optional-dependencies.docs] in pyproject.toml
 #
 -r install.txt
+astropy
 numpydoc
 packaging
 pillow

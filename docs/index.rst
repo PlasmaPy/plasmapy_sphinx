@@ -15,7 +15,7 @@ just a selection of desired ones.
 
 .. note::
 
-    This package currently has no tests covering its
+    This package currently has no tests covering most of its
     functionality.
 
 
@@ -33,6 +33,7 @@ just a selection of desired ones.
     api_static/plasmapy_sphinx.ext.automodsumm
     api_static/plasmapy_sphinx.ext.css
     api_static/plasmapy_sphinx.ext.directives
+    api_static/plasmapy_sphinx.ext.quantity
     api_static/plasmapy_sphinx.theme
 
 .. toctree::
