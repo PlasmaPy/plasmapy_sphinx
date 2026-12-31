@@ -21,10 +21,12 @@ def add_plasmapy_css(app, config):
     app.add_css_file(str(rel_path / "plasmapy.css"), priority=501)
 
 
-def setup(app: Sphinx) -> None:
+def setup(app: Sphinx) -> dict[str, bool]:
     app.setup_extension("sphinx_gallery.load_style")
 
     # for some "unknown" reason, an extension can not add a style sheet
     # to the sphinx build unless it's done through the 'config-inited'
     # event
     app.connect("config-inited", add_plasmapy_css)
+
+    return {"parallel_read_safe": True, "parallel_write_safe": True}
