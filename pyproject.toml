@@ -60,7 +60,12 @@ tests = [  # ought to mirror 'requirements/tests.txt'
   "pytest-xdist",
   "tox",
 ]
+quantity = [  # needed for plasmapy_sphinx.ext.quantity
+  "astropy >= 5.3",
+  "sphinx >= 7.4",
+]
 docs = [  # ought to mirror 'requirements/docs.txt'
+    "astropy",
     "numpydoc",
     "packaging",
     "pillow",

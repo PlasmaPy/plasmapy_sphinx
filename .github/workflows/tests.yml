@@ -1,0 +1,42 @@
+name: Tests
+
+on:
+  push:
+    branches:
+    - main
+    - v0.*.x
+    tags:
+    - v*
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}  # disables all GitHub permissions for the workflow
+
+jobs:
+  tests:
+    name: Tests (py-${{ matrix.python }}, ${{ matrix.sphinx }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - python: '3.10'
+          sphinx: sphinx==7.4.*
+        - python: '3.14'
+          sphinx: sphinx
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v7.0.1
+      with:
+        fetch-depth: 0
+    - name: Set up Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ matrix.python }}
+        cache: pip
+    - name: Install dependencies
+      run: python -m pip install --progress-bar off ".[quantity]" pytest "${{ matrix.sphinx }}"
+    - name: Run tests
+      run: python -m pytest tests
