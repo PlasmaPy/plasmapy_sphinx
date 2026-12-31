@@ -1,4 +1,3 @@
-#!/usr/bin/env python
 # https://github.com/pypa/pip/issues/7953#issuecomment-645133255
 import site
 import sys

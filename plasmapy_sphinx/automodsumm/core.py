@@ -206,13 +206,14 @@ __all__ = [
 ]
 
 import os
-
+from collections.abc import Callable
 from importlib import import_module
+from typing import Any, ClassVar
+
 from packaging.version import Version
 from sphinx import __version__ as sphinx_version
 from sphinx.ext.autosummary import Autosummary
 from sphinx.util import logging
-from typing import Any, Callable, Dict, List, Tuple, Union
 
 from plasmapy_sphinx.automodsumm.generate import GenDocsFromAutomodsumm
 from plasmapy_sphinx.utils import (
@@ -249,7 +250,7 @@ class AutomodsummOptions:
     `plasmapy_sphinx.automodsumm.core.Automodsumm`.
     """
 
-    option_spec = {
+    option_spec: ClassVar[dict[str, Callable]] = {
         **Autosummary.option_spec,
         "groups": option_str_list,
         "exclude-groups": option_str_list,
@@ -272,9 +273,9 @@ class AutomodsummOptions:
         self,
         app: "Sphinx",
         modname: str,
-        options: Dict[str, Any],
-        docname: str = None,
-        _warn: Callable = None,
+        options: dict[str, Any],
+        docname: str | None = None,
+        _warn: Callable | None = None,
     ):
         """
         Parameters
@@ -287,7 +288,7 @@ class AutomodsummOptions:
             directive.  This is the module to be inspected and have
             its objects grouped.
 
-        options : Dict[str, Any]
+        options : dict[str, Any]
             Dictionary of options given for the :rst:dir:`automodsumm`
             directive declaration.
 
@@ -306,7 +307,7 @@ class AutomodsummOptions:
             "original": None,
             "rel_to_doc": None,
             "abspath": None,
-        }  # type: Dict[str, Union[str, None]]
+        }  # type: dict[str, str | None]
 
         self.condition_options()
 
@@ -321,7 +322,7 @@ class AutomodsummOptions:
         return self._modname
 
     @property
-    def options(self) -> Dict[str, Any]:
+    def options(self) -> dict[str, Any]:
         """Copy of the options given to :rst:dir:`automodsumm`."""
         return self._options
 
@@ -429,7 +430,7 @@ class AutomodsummOptions:
         self.options["groups"] = list(do_groups)
 
     @property
-    def mod_objs(self) -> Dict[str, Dict[str, Any]]:
+    def mod_objs(self) -> dict[str, dict[str, Any]]:
         """
         Dictionary of the grouped objects found in the module named by :attr:`modname`.
 
@@ -445,7 +446,7 @@ class AutomodsummOptions:
         return set(self.grouping_info)
 
     @property
-    def default_grouping_info(self) -> Dict[str, Dict[str, str]]:
+    def default_grouping_info(self) -> dict[str, dict[str, str]]:
         """
         Dictionary of the default group information.
 
@@ -456,7 +457,7 @@ class AutomodsummOptions:
         return self._default_grouping_info.copy()
 
     @property
-    def custom_grouping_info(self) -> Dict[str, Dict[str, str]]:
+    def custom_grouping_info(self) -> dict[str, dict[str, str]]:
         """
         Dictionary of the custom group info.
 
@@ -467,7 +468,7 @@ class AutomodsummOptions:
         return get_custom_grouping_info(self.app)
 
     @property
-    def grouping_info(self) -> Dict[str, Dict[str, str]]:
+    def grouping_info(self) -> dict[str, dict[str, str]]:
         """
         The combined grouping info of :attr:`default_grouping_info` and
         :attr:`custom_grouping_info`
@@ -477,7 +478,7 @@ class AutomodsummOptions:
         return grouping_info
 
     @property
-    def mod_objs_option_filtered(self) -> Dict[str, Dict[str, Any]]:
+    def mod_objs_option_filtered(self) -> dict[str, dict[str, Any]]:
         """
         A filtered version of :attr:`mod_objs` according to the specifications
         given in :attr:`options` (i.e. those given to :rst:dir:`automodsumm`).
@@ -531,7 +532,7 @@ class AutomodsummOptions:
             }
         return mod_objs
 
-    def generate_obj_list(self, exclude_modules: bool = False) -> List[str]:
+    def generate_obj_list(self, exclude_modules: bool = False) -> list[str]:
         """
         Take :attr:`mod_objs_option_filtered` and generated a list of the fully
         qualified object names.  The list is sorted based on the casefolded
@@ -669,8 +670,8 @@ class Automodsumm(Autosummary):
         return super().severe(message)
 
     def import_by_name(
-        self, name: str, prefixes: List[str]
-    ) -> Tuple[str, Any, Any, str]:
+        self, name: str, prefixes: list[str]
+    ) -> tuple[str, Any, Any, str]:
         """See :func:`sphinx.ext.autosummary.import_by_name`"""
 
         for prefix in prefixes:
@@ -701,7 +702,7 @@ def setup(app: "Sphinx"):
         gendocs_from_automodsumm.event_handler__autodoc_skip_member,
     )
 
-    app.add_config_value("automodapi_custom_groups", dict(), True)
+    app.add_config_value("automodapi_custom_groups", {}, True)
     app.add_config_value("automodapi_generate_module_stub_files", False, True)
 
     return {"parallel_read_safe": True, "parallel_write_safe": True}

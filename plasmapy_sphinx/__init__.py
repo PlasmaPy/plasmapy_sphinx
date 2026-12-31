@@ -66,17 +66,9 @@ The Rundown
 # The code here was adapted from v0.14.0.dev0 of sphinx_automodapi
 __all__ = ["__version__"]
 
-# Enforce Python version check during package import.
-# This is the same check as the one at the top of setup.py
-import sys
-
-if sys.version_info < (3, 13):  # coverage: ignore
-    raise ImportError("plasmapy_sphinx does not support Python < 3.13")
-
-from importlib.metadata import version, PackageNotFoundError
+from importlib.metadata import PackageNotFoundError, version
 
 from plasmapy_sphinx import autodoc, automodsumm, directives, utils
-
 
 # define version
 try:
@@ -118,5 +110,3 @@ except PackageNotFoundError:
 
         del warn
     del fallback_version, warn_add
-
-del sys

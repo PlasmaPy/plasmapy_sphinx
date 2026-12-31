@@ -3,23 +3,23 @@ A utility package containing functions and variables to support development of
 the core functionality in `plasmapy_sphinx`.
 """
 __all__ = [
+    "css_dir",
     "default_grouping_info",
     "find_mod_objs",
     "get_custom_grouping_info",
     "package_dir",
+    "static_dir",
     "templates_dir",
     "theme_dir",
-    "css_dir",
-    "static_dir",
 ]
 
 import inspect
-
 from collections import OrderedDict
 from importlib import import_module
-from sphinx.application import Sphinx
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
+
+from sphinx.application import Sphinx
 
 package_dir = Path(__file__).parent.absolute()
 """Absolute path to the `plasmapy_sphinx` package directory."""
@@ -65,7 +65,7 @@ def get_custom_grouping_info(app: Sphinx):
     return _info
 
 
-def find_mod_objs(modname: str, app: Sphinx = None) -> Dict[str, Dict[str, Any]]:
+def find_mod_objs(modname: str, app: Sphinx = None) -> dict[str, dict[str, Any]]:
     """
     Inspect the module ``modname`` for all the contained objects, sort for the
     object type (module, function, class, etc.), and return a dictionary containing
@@ -81,7 +81,7 @@ def find_mod_objs(modname: str, app: Sphinx = None) -> Dict[str, Dict[str, Any]]
 
     Returns
     -------
-    mod_objs : Dict[str, Dict[str, List[Any]]]
+    mod_objs : dict[str, dict[str, list[Any]]]
 
         A dictionary containing names, qualified names, and objects instances of all
         the objects in ``modname`` sorted by their respective group (module, class,
@@ -161,7 +161,7 @@ def find_mod_objs(modname: str, app: Sphinx = None) -> Dict[str, Dict[str, Any]]
     pkg_name = modname.split(".")[0]
 
     # define what to search
-    pkg_names = {name for name in mod.__dict__.keys() if not name.startswith("_")}
+    pkg_names = {name for name in mod.__dict__ if not name.startswith("_")}
     if hasattr(mod, "__all__"):
         no_all = False
         names_to_search = set(mod.__all__)
@@ -220,7 +220,6 @@ def find_mod_objs(modname: str, app: Sphinx = None) -> Dict[str, Dict[str, Any]]
 
     mod_objs = {"modules": {"names": []}}
     if len(names_of_modules) > 0:
-        names_of_modules = names_of_modules
         mod_objs["modules"]["names"] = list(names_of_modules)
         names_to_search = names_to_search - names_of_modules
 
@@ -245,7 +244,7 @@ def find_mod_objs(modname: str, app: Sphinx = None) -> Dict[str, Dict[str, Any]]
             "functions": {"names": []},
             "variables": {"names": []},
         }
-    )  # type: Dict[str, Dict[str, Any]]
+    )  # type: dict[str, dict[str, Any]]
     for name in names_to_search:
         obj = getattr(mod, name)
 

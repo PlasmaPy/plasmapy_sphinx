@@ -304,8 +304,8 @@ __all__ = ["AutomodapiOptions", "ModAPIDocumenter", "setup"]
 import inspect
 import re
 import warnings
-
 from collections import OrderedDict
+
 from docutils.parsers.rst import directives
 from docutils.statemachine import StringList
 from packaging.version import Version
@@ -320,10 +320,12 @@ except ImportError:
         pass
 
 
-from sphinx.ext.autodoc import bool_option, ModuleDocumenter
+from collections.abc import Callable
+from typing import Any, ClassVar
+
+from sphinx.ext.autodoc import ModuleDocumenter, bool_option
 from sphinx.locale import __
 from sphinx.util import logging
-from typing import Any, Callable, Dict, List, Optional, Union
 
 from plasmapy_sphinx.automodsumm.core import AutomodsummOptions, option_str_list
 from plasmapy_sphinx.utils import default_grouping_info
@@ -349,7 +351,7 @@ _option_spec = {
     "no-main-docstring": bool_option,
     "inheritance-diagram": bool_option,
     "no-inheritance-diagram": bool_option,
-}  # type: Dict[str, Callable]
+}  # type: dict[str, Callable]
 if "no-index" not in _option_spec:
     _option_spec["no-index"] = bool_option
 for option_name in list(_option_spec):
@@ -380,7 +382,7 @@ class AutomodapiOptions(AutomodsummOptions):
         :rst:dir:`automodapi:toctree` and :rst:dir:`automodapi:no-toctree`
         for additional details.)
         """
-        if "no-toctree" in self.options and self.options["no-toctree"]:
+        if self.options.get("no-toctree"):
             if "toctree" in self.options:
                 del self.options["toctree"]
         elif "toctree" not in self.options:
@@ -433,7 +435,7 @@ class AutomodapiOptions(AutomodsummOptions):
         :rst:dir:`automodapi:groups`, :rst:dir:`automodapi:exclude-groups`, and
         :rst:dir:`automodapi:no-groups` for additional details.)
         """
-        if "no-groups" in self.options and self.options["no-groups"]:
+        if self.options.get("no-groups"):
             self.options["groups"] = []
             if "exclude-groups" in self.options:
                 del self.options["exclude-groups"]
@@ -443,7 +445,7 @@ class AutomodapiOptions(AutomodsummOptions):
         super().condition_group_options()
 
     @property
-    def options_for_automodsumm(self) -> Dict[str, Any]:
+    def options_for_automodsumm(self) -> dict[str, Any]:
         """
         A dictionary of options suitable for :rst:dir:`automodsumm` based on the
         options given to :rst:dir:`automodapi`, and excluding the group options.
@@ -493,17 +495,13 @@ class ModAPIDocumenter(ModuleDocumenter):
 
     # Templates used for generated the additional content associated with the
     # directive (e.g. the automodsumm tables)
-    _templates = {
-        "mod-heading": "\n".join(["{modname} {pkg_or_mod}", "{underline}", ""]),
-        "heading": "\n".join(["{title}", "{underline}"]),
-        "automodsumm": "\n".join([".. automodsumm:: {modname}", "   :groups: {group}"]),
+    _templates: ClassVar[dict[str, str]] = {
+        "mod-heading": "{modname} {pkg_or_mod}\n{underline}\n",
+        "heading": "{title}\n{underline}",
+        "automodsumm": ".. automodsumm:: {modname}\n   :groups: {group}",
         "options": "   :{option}: {opt_args}",
-        "inheritance-diagram": "\n".join(
-            [
-                ".. inheritance-diagram:: {cls_list}",
-                "   :private-bases:",
-                "   :parts: 1",
-            ],
+        "inheritance-diagram": (
+            ".. inheritance-diagram:: {cls_list}\n   :private-bases:\n   :parts: 1"
         ),
     }
 
@@ -517,7 +515,7 @@ class ModAPIDocumenter(ModuleDocumenter):
             self.options["noindex"] = opt_value
 
     @property
-    def grouping_info(self) -> Dict[str, Dict[str, Union[str, None]]]:
+    def grouping_info(self) -> dict[str, dict[str, str | None]]:
         """
         Dictionary of :rst:dir:`automodapi` and :rst:dir:`automodsumm` group
         information.  The primary key is the group name, e.g. **modules**,
@@ -560,7 +558,7 @@ class ModAPIDocumenter(ModuleDocumenter):
 
         return _grouping_info
 
-    def generate_more_content(self, modname: str) -> List[str]:
+    def generate_more_content(self, modname: str) -> list[str]:
         """
         Generate the "more content" associate with the :rst:dir:`automodsumm` tables
         and inheritance diagrams.
@@ -573,7 +571,7 @@ class ModAPIDocumenter(ModuleDocumenter):
 
         Returns
         -------
-        List[str]
+        list[str]
             A list of strings to be added the to the directive's content.
         """
         app = self.env.app
@@ -698,13 +696,13 @@ class ModAPIDocumenter(ModuleDocumenter):
             self.add_line(line, source=sourcename)
 
     def add_content(
-        self, more_content: Optional[StringList], no_docstring: bool = False
+        self, more_content: StringList | None, no_docstring: bool = False
     ) -> None:
         """Add content from docstrings, attribute documentation and user."""
         if no_docstring:
             warnings.warn(
-                "The 'no_docstring' argument to %s.add_content() is deprecated."
-                % self.__class__.__name__,
+                f"The 'no_docstring' argument to {self.__class__.__name__}"
+                ".add_content() is deprecated.",
                 RemovedInSphinx50Warning,
                 stacklevel=2,
             )
@@ -748,8 +746,8 @@ class ModAPIDocumenter(ModuleDocumenter):
 
     def generate(
         self,
-        more_content: Optional[StringList] = None,
-        real_modname: str = None,
+        more_content: StringList | None = None,
+        real_modname: str | None = None,
         check_module: bool = False,
         all_members: bool = False,
     ) -> None:

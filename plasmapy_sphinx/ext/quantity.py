@@ -39,7 +39,6 @@ configuration value in your ``conf.py`` file.
 import re
 
 import astropy.units as u
-
 from sphinx.application import Sphinx
 
 _ANNOTATED_QUANTITY = re.compile(
