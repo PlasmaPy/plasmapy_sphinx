@@ -3,6 +3,6 @@
 #
 # ought to mirror [build-system.requires] under in pyproject.toml
 #
-setuptools >= 66.1
+setuptools >= 77.0.3
 setuptools_scm
 wheel >= 0.29.0

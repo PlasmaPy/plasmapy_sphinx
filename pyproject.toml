@@ -1,6 +1,6 @@
 [build-system]
 requires = [  # ought to mirror 'requirements/build.txt'
-    "setuptools >= 66.1",
+    "setuptools >= 77.0.3",
     "setuptools_scm",
     "wheel >= 0.29.0",
 ]
@@ -16,12 +16,12 @@ description = "Sphinx extensions for the PlasmaPy Project"
 readme = "README.md"
 requires-python = ">=3.13"
 dynamic = ["version"]
-license = {file = "LICENSE.md"}
+license = "BSD-2-Clause"
+license-files = ["LICENSE.md"]
 keywords = ["plasmapy", "sphinx", "documentation"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: BSD License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.13",
