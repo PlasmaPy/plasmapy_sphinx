@@ -2,7 +2,6 @@
 
 import astropy.units as u
 import pytest
-
 from sphinx.cmd.build import main as sphinx_build
 
 from plasmapy_sphinx.ext.quantity import simplify_quantity_annotations

@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-#
 # PlasmaPy documentation build configuration file, created by
 # sphinx-quickstart on Wed May 31 18:16:46 2017.
 #
@@ -18,8 +16,8 @@
 
 import os
 import sys
+from datetime import UTC, datetime
 
-from datetime import datetime
 from packaging.version import Version
 
 sys.path.insert(0, os.path.abspath(".."))
@@ -145,7 +143,7 @@ root_doc = "index"
 # General information about the project.
 project = "plasmapy_sphinx"
 author = "PlasmaPy Community"
-copyright = f"2022–{datetime.utcnow().year}, {author}"
+copyright = f"2022–{datetime.now(tz=UTC).year}, {author}"
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the

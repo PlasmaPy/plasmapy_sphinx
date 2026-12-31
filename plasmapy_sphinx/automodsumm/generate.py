@@ -6,6 +6,7 @@ __all__ = ["AutomodsummEntry", "AutomodsummRenderer", "GenDocsFromAutomodsumm"]
 
 import os
 import re
+from typing import Any, ClassVar
 
 from jinja2 import TemplateNotFound
 from packaging.version import Version
@@ -20,7 +21,6 @@ from sphinx.ext.autosummary.generate import (
 from sphinx.locale import __
 from sphinx.util import logging
 from sphinx.util.osutil import ensuredir
-from typing import Any, Dict, List
 
 from plasmapy_sphinx.utils import templates_dir
 
@@ -77,7 +77,7 @@ class AutomodsummRenderer(AutosummaryRenderer):
 
         super().__init__(app)
 
-    def render(self, template_name: str, context: Dict) -> str:
+    def render(self, template_name: str, context: dict) -> str:
         """
         Render a template file.  The render will first search for the template in
         the path specified by the sphinx configuration value :confval:`templates_path`,
@@ -119,7 +119,7 @@ class GenDocsFromAutomodsumm:
     created.
     """
 
-    _re = {
+    _re: ClassVar[dict[str, re.Pattern]] = {
         "automodsumm": re.compile(r"^\n?(\s*)\.\.\s+automodsumm::\s*(\S+)\s*(?:\n|$)"),
         "automodapi": re.compile(r"^\n?(\s*)\.\.\s+automodapi::\s*(\S+)\s*(?:\n|$)"),
         "option": re.compile(r"^\n?(\s+):(\S*):\s*(\S.*|)\s*(?:\n|$)"),
@@ -207,10 +207,10 @@ class GenDocsFromAutomodsumm:
 
     def generate_docs(
         self,
-        source_filenames: List[str],
-        output_dir: str = None,
+        source_filenames: list[str],
+        output_dir: str | None = None,
         suffix: str = ".rst",
-        base_path: str = None,
+        base_path: str | None = None,
         imported_members: bool = False,
         overwrite: bool = True,
         encoding: str = "utf-8",
@@ -222,7 +222,7 @@ class GenDocsFromAutomodsumm:
         Parameters
         ----------
 
-        source_filenames : List[str]
+        source_filenames : list[str]
             A list of all filenames for with the :rst:dir:`automodapi` and
             :rst:dir:`automodsumm` directives will be searched for.
 
@@ -255,7 +255,7 @@ class GenDocsFromAutomodsumm:
         _info = self.logger.info
         _warn = self.logger.warning
 
-        showed_sources = list(sorted(source_filenames))
+        showed_sources = sorted(source_filenames)
         _info(
             __(f"[automodsumm] generating stub files for {len(showed_sources)} sources")
         )
@@ -358,7 +358,7 @@ class GenDocsFromAutomodsumm:
                 overwrite=overwrite,
             )
 
-    def find_in_files(self, filenames: List[str]) -> List[AutomodsummEntry]:
+    def find_in_files(self, filenames: list[str]) -> list[AutomodsummEntry]:
         """
         Search files for the :rst:dir:`automodapi` and :rst:dir:`automodsumm`
         directives and generate a list of
@@ -367,14 +367,14 @@ class GenDocsFromAutomodsumm:
 
         Parameters
         ----------
-        filenames : List[str]
+        filenames : list[str]
             List of filenames to be searched.
 
 
         .. note:: Adapted from
                   :func:`sphinx.ext.autosummary.generate.find_autosummary_in_files`.
         """
-        documented = []  # type: List[AutomodsummEntry]
+        documented = []  # type: list[AutomodsummEntry]
         for filename in filenames:
             with open(filename, encoding="utf-8", errors="ignore") as f:
                 lines = f.read().splitlines()
@@ -383,9 +383,9 @@ class GenDocsFromAutomodsumm:
 
     def find_in_lines(
         self,
-        lines: List[str],
-        filename: str = None,
-    ) -> List[AutomodsummEntry]:
+        lines: list[str],
+        filename: str | None = None,
+    ) -> list[AutomodsummEntry]:
         """
         Search a list of strings for the :rst:dir:`automodapi` and
         :rst:dir:`automodsumm` directives and generate a list of
@@ -394,7 +394,7 @@ class GenDocsFromAutomodsumm:
 
         Parameters
         ----------
-        lines : List[str]
+        lines : list[str]
             List of strings to be searched.
 
         filename : str
@@ -408,12 +408,12 @@ class GenDocsFromAutomodsumm:
         from plasmapy_sphinx.autodoc.automodapi import AutomodapiOptions
         from plasmapy_sphinx.automodsumm.core import AutomodsummOptions
 
-        documented = []  # type: List[AutomodsummEntry]
+        documented = []  # type: list[AutomodsummEntry]
 
         current_module = None
         modname = ""
 
-        options = {}  # type: Dict[str, Any]
+        options = {}  # type: dict[str, Any]
 
         _option_cls = None
 
