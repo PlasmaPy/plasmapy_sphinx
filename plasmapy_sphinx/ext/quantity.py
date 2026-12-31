@@ -22,9 +22,8 @@ extension displays the units in Unicode instead.
      - ``Annotated[Quantity, Unit(dimensionless)]``
      - ``Quantity['dimensionless']``
 
-This extension requires ``astropy`` 5.3 or newer and `sphinx` 7.4 or
-newer (older versions of `sphinx` do not include the unit in
-signatures). These requirements can be installed along with
+This extension requires ``astropy`` 7 or newer and `sphinx` 8.2 or
+newer. These requirements can be installed along with
 `plasmapy_sphinx` by using ``pip install plasmapy_sphinx[quantity]``.
 
 To enable the extension, add it to the :confval:`extensions`

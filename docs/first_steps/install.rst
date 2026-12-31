@@ -45,7 +45,7 @@ Linux, open a terminal and run:
 
 .. code-block:: bash
 
-   python -m pip install plasmapy
+   python -m pip install plasmapy_sphinx
 
 On some systems, it might be necessary to specify the |Python| version
 number by using ``python3``, ``python3.13``, or ``python3.14`` instead
