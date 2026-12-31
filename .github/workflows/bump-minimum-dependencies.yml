@@ -23,13 +23,35 @@ jobs:
     - id: bump
       uses: heliophysicsPy/bump-minimum-deps-action@18c85fc63d44bc2d264eb823b0bc6456f0b283a4   # v0.1.0b1
 
+    # The action updates only pyproject.toml, so copy the requirements to the
+    # files that mirror it. Comments and `-r` lines in those files are kept.
+    - if: steps.bump.outputs.changed == 'true'
+      name: Update requirements files
+      shell: python
+      run: |
+        import pathlib
+        import tomllib
+
+        project = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]
+        extras = project["optional-dependencies"]
+        mirrors = {
+            "install": project["dependencies"],
+            "tests": extras["tests"],
+            "docs": extras["docs"],
+        }
+        for name, requirements in mirrors.items():
+            path = pathlib.Path(f"requirements/{name}.txt")
+            lines = path.read_text().splitlines()
+            kept = [line for line in lines if line.startswith(("#", "-r "))]
+            path.write_text("\n".join([*kept, *requirements]) + "\n")
+
     # Pull requests created with the default GITHUB_TOKEN do not trigger
     # other workflows, so use a GitHub App token to make sure that CI runs.
     - if: steps.bump.outputs.changed == 'true'
       id: generate_token
       uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e   # v3.5.0
       with:
-        app-id: ${{ secrets.APP_ID }}
+        client-id: Iv1.b5c6c78051af03db
         private-key: ${{ secrets.APP_PRIVATE_KEY }}
         permission-contents: write
         permission-pull-requests: write
