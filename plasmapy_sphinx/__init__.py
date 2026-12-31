@@ -19,21 +19,34 @@ with ``pip``.
 Setup
 -----
 
-To enable `plasmapy_sphinx`'s functionality it needs to be added to the
-:confval:`extensions` configuration value in your ``conf.py`` file.
+To enable functionality from `plasmapy_sphinx`, add the extensions that you
+want to use to the :confval:`extensions` configuration value in your
+``conf.py`` file.
 
-.. code-block::
+.. code-block:: python
 
-    extensions = ["plasmapy_sphinx"]
+    extensions = [
+        "plasmapy_sphinx.ext.autodoc",
+        "plasmapy_sphinx.ext.directives",
+        "plasmapy_sphinx.ext.quantity",
+        "plasmapy_sphinx.theme",
+    ]
 
-If you don't want all of `plasmapy_sphinx`'s functionality, then any module
-containing a Sphinx ``setup()`` function can be activated independently.  For
-example, you can just implement the :rst:dir:`automodapi` functionality by
-setting up the `plasmapy_sphinx.autodoc.automodapi` module like...
+    html_theme = "plasmapy_theme"  # requires "plasmapy_sphinx.theme"
 
-.. code-block::
+Each extension can be enabled independently.
 
-    extensions = ["plasmapy_sphinx.autodoc.automodapi"]
+* `plasmapy_sphinx.ext.autodoc` adds the :rst:dir:`automodapi` and
+  :rst:dir:`automodsumm` directives.
+* `plasmapy_sphinx.ext.automodsumm` adds only the :rst:dir:`automodsumm`
+  directive.
+* `plasmapy_sphinx.ext.css` adds the PlasmaPy style sheet.
+* `plasmapy_sphinx.ext.directives` adds the :rst:dir:`confval` and
+  :rst:dir:`event` directives.
+* `plasmapy_sphinx.ext.quantity` simplifies how annotations with units are
+  displayed in signatures. It requires the ``quantity`` extra, which can be
+  installed with ``pip install "plasmapy_sphinx[quantity]"``.
+* `plasmapy_sphinx.theme` adds the PlasmaPy theme.
 
 The Rundown
 -----------
